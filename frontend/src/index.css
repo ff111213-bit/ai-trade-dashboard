@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #08091a;
+  color: #e2e8f0;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  overflow-x: hidden;
+}
+
+/* Pixel-style scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #08091a; }
+::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #00ff8860; }
+
+/* Pixel scanline overlay (subtle) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@layer components {
+  .px-card {
+    @apply bg-px-card border border-px-border rounded-lg p-4;
+  }
+  .px-badge-green  { @apply text-xs px-2 py-0.5 rounded bg-px-green/10 text-px-green border border-px-green/20; }
+  .px-badge-yellow { @apply text-xs px-2 py-0.5 rounded bg-px-yellow/10 text-px-yellow border border-px-yellow/20; }
+  .px-badge-cyan   { @apply text-xs px-2 py-0.5 rounded bg-px-cyan/10 text-px-cyan border border-px-cyan/20; }
+  .px-badge-red    { @apply text-xs px-2 py-0.5 rounded bg-px-red/10 text-px-red border border-px-red/20; }
+  .px-badge-purple { @apply text-xs px-2 py-0.5 rounded bg-px-purple/10 text-px-purple border border-px-purple/20; }
+  .px-badge-muted  { @apply text-xs px-2 py-0.5 rounded bg-px-muted/10 text-px-dim border border-px-muted/20; }
+  .px-btn {
+    @apply text-xs font-mono font-semibold px-3 py-1.5 rounded border transition-all duration-150 cursor-pointer;
+  }
+  .px-btn-green  { @apply px-btn bg-px-green/10 text-px-green border-px-green/30 hover:bg-px-green/20 hover:shadow-px-glow-green; }
+  .px-btn-cyan   { @apply px-btn bg-px-cyan/10 text-px-cyan border-px-cyan/30 hover:bg-px-cyan/20; }
+  .px-btn-yellow { @apply px-btn bg-px-yellow/10 text-px-yellow border-px-yellow/30 hover:bg-px-yellow/20; }
+  .px-btn-red    { @apply px-btn bg-px-red/10 text-px-red border-px-red/30 hover:bg-px-red/20; }
+  .px-btn-muted  { @apply px-btn bg-px-muted/10 text-px-dim border-px-muted/20 hover:bg-px-muted/20; }
+}

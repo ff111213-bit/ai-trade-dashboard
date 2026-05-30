@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(lsof -ti:8000,5173)",
+      "Bash(xargs kill -9)",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(python3 -c \"import sys,json; print\\(json.load\\(sys.stdin\\)\\)\")",
+      "Bash(curl -s http://localhost:8000/api/agents)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(f'  {a[\\\\\"name\\\\\"]:18} {a[\\\\\"status\\\\\"]}'\\) for a in d]\")",
+      "Bash(curl -sI http://localhost:5173)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/dashboard.png --window-size=1440,900 --no-sandbox http://localhost:5173)",
+      "Read(//tmp/**)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/agents.png --window-size=1440,900 --no-sandbox http://localhost:5173/agents)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/affiliate.png --window-size=1440,900 --no-sandbox http://localhost:5173/affiliate)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/xau.png --window-size=1440,900 --no-sandbox http://localhost:5173/xau)",
+      "Bash(wait)",
+      "Bash(lsof -ti:8000,5173,5174)",
+      "WebSearch",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/office.png --window-size=1440,900 --no-sandbox http://localhost:5173/agents)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/affiliate2.png --window-size=1440,900 --no-sandbox http://localhost:5173/affiliate)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/office_zoom.png --window-size=1440,900 --no-sandbox http://localhost:5173/agents)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/chars_zoom.png --window-size=1200,800 --no-sandbox --force-device-scale-factor=2 http://localhost:5173/agents)",
+      "Read(//private/tmp/**)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/final_dash.png --window-size=1440,900 --no-sandbox --force-device-scale-factor=1.5 http://localhost:5173)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --screenshot=/tmp/office_v3b.png --window-size=1920,1080 --no-sandbox --force-device-scale-factor=1.5 http://localhost:5173/agents)",
+      "Bash(lsof -ti:5173)",
+      "Bash(ollama list *)"
+    ]
+  }
+}
