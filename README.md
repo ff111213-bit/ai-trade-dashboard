@@ -1,483 +1,405 @@
-# 💰 JANIE — AI Trade Dashboard
+# 🪙 AUREUM OS · AI Gold Terminal
 
-> Dashboard เทรด XAUUSD + Crypto พร้อม AI Agent 6 ตัว, Journal บันทึกไม้, Affiliate Tracker  
-> รัน **local บน Mac ฟรี 100%** ไม่ต้องจ่าย API ใดๆ
+> **AUREUM OS (v2.0)** คือเทอร์มินัลควบคุม วิเคราะห์ และซื้อขายทองคำ (XAUUSD) อัจฉริยะที่ผสมผสานระบบ **Multi-Agent AI** ในรูปแบบการทำงานร่วมกันแบบเรียลไทม์ (Collaborative Agents) พร้อมระบบบันทึกประวัติการเทรด (Trading Journal) และระบบวิเคราะห์ผลเพื่อเรียนรู้ด้วยตนเองของปัญญาประดิษฐ์ (**AI Self-Learning System**) ครอบคลุมการแสดงผลแบบ **Retro Comic & Pixel Art Theme** ที่ตอบสนองได้ทุกขนาดหน้าจอ (Responsive Layout)
 
-![Dashboard Preview](https://img.shields.io/badge/status-active-00ff88?style=flat-square)
-![Python](https://img.shields.io/badge/Python-3.14-blue?style=flat-square)
-![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+[![Status](https://img.shields.io/badge/status-active-success?style=flat-square&color=829c7b)](https://github.com/)
+[![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&color=cca751)](https://www.python.org/)
+[![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square)](https://react.dev/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3-38bdf8?style=flat-square)](https://tailwindcss.com/)
+[![Ollama](https://img.shields.io/badge/Ollama-Local%20AI-orange?style=flat-square)](https://ollama.com/)
+[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](https://opensource.org/licenses/MIT)
 
 ---
 
 ## 📋 สารบัญ
 
-1. [ฟีเจอร์ทั้งหมด](#-ฟีเจอร์ทั้งหมด)
-2. [Tech Stack](#-tech-stack)
-3. [ความต้องการของระบบ](#-ความต้องการของระบบ)
-4. [การติดตั้ง](#-การติดตั้ง)
-5. [การตั้งค่า .env](#-การตั้งค่า-env)
-6. [การรันโปรแกรม](#-การรันโปรแกรม)
-7. [วิธีใช้งานแต่ละหน้า](#-วิธีใช้งานแต่ละหน้า)
-8. [AI Agent ทั้ง 6 ตัว](#-ai-agent-ทั้ง-6-ตัว)
-9. [การเชื่อมต่อ Live Data](#-การเชื่อมต่อ-live-data)
-10. [แก้ปัญหาเบื้องต้น](#-แก้ปัญหาเบื้องต้น)
+1. [ฟีเจอร์เด่นของระบบ](#-ฟีเจอร์เด่นของระบบ)
+2. [ธีมและการออกแบบ (Design Aesthetics)](#-ธีมและการออกแบบ-design-aesthetics)
+3. [โครงสร้างเทคโนโลยี (Tech Stack)](#-โครงสร้างเทคโนโลยี-tech-stack)
+4. [ความต้องการของระบบ (Prerequisites)](#-ความต้องการของระบบ-prerequisites)
+5. [การติดตั้งโปรแกรม (Installation)](#-การติดตั้งโปรแกรม-installation)
+6. [การตั้งค่าสภาพแวดล้อม (Environment Variables)](#-การตั้งค่าสภาพแวดล้อม-environment-variables)
+7. [การเริ่มใช้งานโปรแกรม (Running the Application)](#-การเริ่มใช้งานโปรแกรม-running-the-application)
+8. [คู่มือการใช้งานแต่ละหน้า](#-คู่มือการใช้งานแต่ละหน้า)
+9. [เจาะลึกระบบ AI Agents ทั้ง 6 ตัว](#-เจาะลึกระบบ-ai-agents-ทั้ง-6-ตัว)
+10. [ระบบเรียนรู้ของปัญญาประดิษฐ์ (AI Self-Learning System)](#-ระบบเรียนรู้ของปัญญาประดิษฐ์-ai-self-learning-system)
+11. [โครงสร้างโฟลเดอร์ของโปรเจกต์ (Project Structure)](#-โครงสร้างโฟลเดอร์ของโปรเจกต์-project-structure)
+12. [รายการ API Endpoints ที่สำคัญ](#-รายการ-api-endpoints-ที่สำคัญ)
+13. [การแก้ไขปัญหาเบื้องต้น (Troubleshooting)](#-การแก้ไขปัญหาเบื้องต้น-troubleshooting)
 
 ---
 
-## ✨ ฟีเจอร์ทั้งหมด
+## ✨ ฟีเจอร์เด่นของระบบ
 
-### 📊 Dashboard หลัก
-- KPI Cards: Total PnL, Win Rate, Profit Factor, Safe Withdraw, Open Exposure
-- Equity Curve และ Daily PnL chart (Recharts)
-- **Forex Session Clock** — บอกเวลาเปิด/ปิด London · New York · Tokyo · Sydney (เวลาไทย)
-- **Drawdown Meter** — เตือนเมื่อ DD เกิน 6–10%
-- **Risk Calculator** — คำนวณ Lot Size XAUUSD จาก % Risk อัตโนมัติ
-- **AI Strategy Analysis** — วิเคราะห์กลยุทธ์ด้วย Ollama (ฟรี, รันบนเครื่อง)
-- **Crypto Watchlist** — BTC/ETH/BNB/SOL/XRP พร้อม 24h change + ราคา THB
+### 📊 แดชบอร์ดหลัก (Dashboard)
+- **KPI Summary Cards**: แสดงค่าสถานะสำคัญ เช่น กำไรขาดทุนรวม (Total PnL), อัตราชนะ (Win Rate), Profit Factor, ยอดที่ถอนได้อย่างปลอดภัย (Safe Withdraw) และความเสี่ยงที่เปิดอยู่ (Open Exposure)
+- **Interactive Charts**: กราฟ Equity Curve แสดงการเติบโตของทุนสะสม และ กราฟ Daily PnL แสดงผลตอบแทนรายวัน (พัฒนาด้วย Recharts)
+- **Forex Session Clock**: บอกเวลาเปิด/ปิดตลาดสำคัญ 4 ตลาด (London, New York, Tokyo, Sydney) แปลงเป็นเวลาไทยโดยตรง
+- **Drawdown Meter**: เกจวัดค่าความเสียหายสูงสุดของบัญชี พร้อมระบบแจ้งเตือนการสูญเสียเกินขีดจำกัดความเสี่ยง (6% - 10%)
+- **Risk Calculator**: เครื่องมือคำนวณขนาด Lot Size ที่เหมาะสมสำหรับการเปิดออเดอร์ XAUUSD ตามสัดส่วนความเสี่ยง (% Risk) และระยะหยุดขาดทุน (Stop Loss)
 
-### 🤖 AI Agents Office (Pixel Art)
-- ออฟฟิศ pixel art เต็มจอ — ตัวละคร 6 ตัวนั่งทำงาน, animation กระโดด
-- Speech bubble แสดง task ปัจจุบันแบบ real-time
-- **System Console** — log จาก agent ทุกตัว
-- **Team Chat** — agent คุยกันอัตโนมัติ, พิมพ์ตอบได้
-- **Lofi Beats Player** — เปิดเพลงจาก YouTube IFrame API ได้จริง
-- สลับ Office View / Grid View ได้
+### 🤖 สำนักงานจำลองของปัญญาประดิษฐ์ (AI Agents Office)
+- **Isometric Pixel Art Office**: การแสดงผลสำนักงานย้อนยุคแบบ Pixel Art ที่มีชีวิตชีวา โดยมีตัวละครเอเจนต์ขยับเคลื่อนไหวได้ พร้อมกล่องข้อความบรรยายกิจกรรมปัจจุบัน (Speech Bubbles) แบบ Real-time
+- **System Console**: แผงควบคุมระบบจัดเก็บประวัติการทำงาน (Logs) ของเอเจนต์ทุกตัวในลักษณะเลื่อนขึ้น-ลงได้สะดวก (Scrollable Box สูง 320px)
+- **Interactive Team Chat**: แสดงบทสนทนาการทำงานร่วมกันของเอเจนต์แบบอัตโนมัติ และอนุญาตให้ผู้ใช้ส่งข้อความพิมพ์คุยโต้ตอบกับเอเจนต์ได้โดยตรง
+- **Lofi Beats Player**: เครื่องเล่นเพลงทำงานผ่อนคลายสไตล์ Lofi ที่เชื่อมต่อกับ YouTube Player API ได้จริง
 
-### 🥇 XAU v2
-- บัญชีเทรด UT-Bot × Claude (magic 27182)
-- ตาราง trade history รายไม้: Entry, Exit, PnL, R-multiple
-- ปุ่ม `resume_v2` / `halt_v2` สำหรับ XAUGOD agent
+### 🥇 หน้าบัญชีควบคุมทองคำ (XAU v2)
+- ระบบตรวจสอบบัญชีซื้อขายทองคำในรุ่น V2 ที่ปรับแต่งมาสำหรับกลยุทธ์ UT-Bot ร่วมกับ Claude
+- ตารางประวัติรายการเทรดรายออเดอร์ (Trade History Table) แสดงข้อมูลสำคัญอย่างละเอียด (ราคาเข้า-ออก, กำไรขาดทุน, อัตรา R-Multiple)
+- ปุ่ม **`resume_v2`** และ **`halt_v2`** เพื่อควบคุมการทำงานของบอทเทรดหลัก (XAUGOD) ในทันทีจากทางหน้าจอ
 
-### 📒 Trading Journal
-- บันทึกทุกไม้: Entry, Exit, SL, TP, Session, Strategy, Emotion, Notes
-- **R-Distribution chart** — histogram แสดงการกระจาย R
-- วิเคราะห์ผลแยกตาม Session (Asia/London/NY/Overlap)
-- Emotion tracker — disciplined, confident, FOMO, anxious, patient
-- Filter/sort ทุก column
-- บันทึกจริงลง SQLite local (ไม่หาย)
-
-### 💰 Affiliate Tracker
-- Bybit + Bitget commission monitoring
-- รายได้รวมวันนี้ (THB + USDT)
-- Monthly chart แยก Bybit (เหลือง) / Bitget (ฟ้า)
-- แจ้งเตือน Bybit ถูก ก.ล.ต. ไทยบล็อก (28 มิ.ย. 2568)
+### 📒 สมุดบันทึกการเทรด (Trading Journal)
+- ระบบกรอกและบันทึกประวัติการเทรดด้วยตัวเอง ลงในฐานข้อมูล SQLite ในเครื่อง (Local DB) ปลอดภัยและข้อมูลไม่หายเมื่อปิดเครื่อง
+- **R-Distribution Histogram**: กราฟการกระจายตัวของ R-Multiple เพื่อวิเคราะห์ประสิทธิภาพความคุ้มค่าของการตั้ง Risk Reward Ratio
+- **Session & Emotion Analysis**: ระบบสรุปข้อมูลทางสถิติแยกตามช่วงเวลาตลาดเทรด และ วิเคราะห์พฤติกรรมอารมณ์ของผู้เทรด (Disciplined, Confident, FOMO, Anxious, Patient) ที่ส่งผลต่อผลกำไรขาดทุน
+- ระบบ Filter และ Sorting คอลัมน์ที่ละเอียดและครบถ้วน
 
 ---
 
-## 🛠 Tech Stack
+## 🎨 ธีมและการออกแบบ (Design Aesthetics)
 
-| ส่วน | Technology |
-|---|---|
-| Backend | Python 3.14, FastAPI, WebSocket, SQLite |
-| Frontend | React 18, Tailwind CSS, Recharts, Vite |
-| AI Local | Ollama (llama3.2) — ฟรี รันบนเครื่อง |
-| ราคา Gold | yfinance · goldprice.org · metals.live · open.er-api.com |
-| ราคา Crypto | Binance Public API · CoinGecko Free API |
-| เพลง | YouTube IFrame Player API |
-| Journal DB | SQLite (data/journal.db) |
+ระบบได้รับการออกแบบด้วยหลักวิชาชีพการดีไซน์ระดับพรีเมียม เพื่อหลีกเลี่ยงความจำเจของหน้าตาแอปพลิเคชันเทรดทั่วไป:
+- **Retro Comic Palette**: ใช้พาเลทสีที่เข้ากันอย่างกลมกลืน ได้แก่ สีครีมพาสเทล (`#e6e8db`), สีเขียวเซจใบไม้ผลิ (`#829c7b`), และสีเหลืองมัสตาร์ดสุดคลาสสิก (`#cca751`)
+- **Flat UI / Comic Style Elements**: เส้นขอบหนาสีเข้มตัดขอบอย่างมีมิติ (Heavy dark borders) และการใช้เงาแบบแบน (Flat box-shadows) ทำให้ส่วนประกอบต่างๆ ดูน่าดึงดูดและสะอาดตา
+- **Responsive Sliding Sidebar Drawer**: 
+  - บนจอคอมพิวเตอร์ขนาดใหญ่: Sidebar ด้านซ้ายจะยึดแน่นอย่างเป็นสัดส่วน พร้อมการ์ดหัวข้อ "AUREUM OS — MISSION CONTROL" ที่ปรับสีพื้นหลังให้อ่อนโยนเป็นมิตรต่อสายตาด้วยสีเขียวพาสเทลอ่อน (`#eaf2e8`)
+  - บนจอแท็บเล็ตและโทรศัพท์มือถือ (ขนาดหน้าจอ < 1024px): Sidebar จะซ่อนตัวเองโดยอัตโนมัติเพื่อคืนพื้นที่ และจะแสดง **ปุ่มแฮมเบอร์เกอร์ ☰** บนแถบนำทาง (Navbar) เพื่อกดให้บานเมนูด้านซ้ายเลื่อนสไลด์ (Drawer) ออกมาอย่างนุ่มนวล พร้อมฉากหลังที่เบลอ (Blurred Backdrop) และปุ่มปิดกากบาทสีแดง ✕ ด้านบนสุด
+- **Classic Typography**: ผสมผสานฟอนต์ Outfit สำหรับการแสดงผลระบบภาษาอังกฤษ ร่วมกับฟอนต์ **Itim (ฟอนต์ลายมือ)** จาก Google Fonts เพื่อเพิ่มเอกลักษณ์ความคลาสสิกขี้เล่นสไตล์คอมมิค
 
 ---
 
-## 💻 ความต้องการของระบบ
+## 🛠 โครงสร้างเทคโนโลยี (Tech Stack)
 
-| รายการ | เวอร์ชันขั้นต่ำ | วิธีติดตั้ง |
-|---|---|---|
-| **Python** | 3.11+ (แนะนำ 3.14) | `brew install python@3.14` |
-| **Node.js** | 18+ (แนะนำ 22) | `brew install node` |
-| **Homebrew** | ล่าสุด | `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` |
-| **Ollama** | ล่าสุด | `brew install ollama` (ต้องการสำหรับ AI Analysis) |
-| **Git** | ล่าสุด | ติดมากับ macOS |
-
-**ข้อมูลจำเพาะแนะนำ:** Mac Mini M2/M4 · RAM 16GB+ · Storage 10GB+
+| ส่วนของระบบ | เทคโนโลยีที่เลือกใช้ | รายละเอียดการประยุกต์ใช้งาน |
+| :--- | :--- | :--- |
+| **Backend** | Python 3.11+, FastAPI | สร้าง REST API และจัดการ WebSocket สำหรับอัปเดตราคาแบบ Real-time |
+| **Frontend** | React 18, Vite | เฟรมเวิร์กสร้าง UI ที่รวดเร็ว และมีระบบการโหลดไฟล์ที่มีประสิทธิภาพสูง |
+| **Styling** | Tailwind CSS v3 | ตกแต่งการ์ดและ UI ด้วยคลาสคอมมิคบอร์ดเดอร์ และ Flat Shadow |
+| **Database** | SQLite | เก็บข้อมูลบันทึกการเทรด (Journal) และ ข้อมูลระบบ AI Learnings บนเครื่อง |
+| **Local AI (ฟรี)** | Ollama (Llama 3.2) | ทำการสรุปผล ประเมินผล และวิเคราะห์กลยุทธ์การเทรดฟรีโดยไม่มีค่าใช้จ่าย API |
+| **Cloud AI (แนะนำ)** | Google Gemini / Claude | เชื่อมต่อผ่าน API Key สำหรับสรุปสถิติ วิเคราะห์ขั้นสูง และตัดสินใจระบบหลัก |
+| **Gold Live Price** | Web scraping & Public API | เชื่อมต่อ yfinance, goldprice.org, metals.live และ open.er-api.com อัตโนมัติ |
+| **Chart UI** | Recharts | วาดกราฟเส้น Equity Curve, กราฟแท่ง Daily PnL และ Histogram การกระจาย R |
+| **Music Player** | YouTube IFrame API | สตรีมเพลงผ่อนคลาย Lofi Beats จาก YouTube |
 
 ---
 
-## 🚀 การติดตั้ง
+## 💻 ความต้องการของระบบ (Prerequisites)
 
-### วิธีที่ 1: ติดตั้งอัตโนมัติ (แนะนำ)
+- **ระบบปฏิบัติการ**: macOS (Intel/Apple Silicon) หรือ Windows 10/11
+- **Node.js**: เวอร์ชัน 18.x หรือสูงกว่า (แนะนำ v20 ขึ้นไป)
+- **Python**: เวอร์ชัน 3.11 ขึ้นไป (แนะนำ 3.11 หรือ 3.12)
+- **Ollama**: จำเป็นหากต้องการใช้ระบบวิเคราะห์ข้อมูลด้วยโมเดล AI ในเครื่องแบบออฟไลน์
 
+---
+
+## 🚀 การติดตั้งโปรแกรม (Installation)
+
+ดาวน์โหลดซอร์สโค้ดของโปรเจกต์ลงบนคอมพิวเตอร์ของคุณ:
 ```bash
-# 1. Clone โปรเจค
 git clone https://github.com/YOUR_USERNAME/ai-trade-dashboard.git
 cd ai-trade-dashboard
+```
 
-# 2. รัน setup script ทุกอย่างอัตโนมัติ
+### 🍎 การติดตั้งบน macOS / Linux (แบบอัตโนมัติ)
+เราเตรียมสคริปต์การติดตั้งอัตโนมัติเพื่อตรวจสอบสภาพแวดล้อม ติดตั้งโมดูล และเตรียมความพร้อมไว้ให้:
+```bash
 chmod +x setup.sh
 ./setup.sh
 ```
-
-Script จะทำให้เอง:
-- สร้าง Python virtual environment
-- ติดตั้ง Python packages ทั้งหมด
-- ติดตั้ง Node.js packages
-- ติดตั้ง Ollama (ถ้ายังไม่มี)
-- ดาวน์โหลด llama3.2 model (~2GB)
-- สร้างไฟล์ `.env` จาก template
+สคริปต์จะทำงานต่อไปนี้โดยอัตโนมัติ:
+1. ตรวจสอบการติดตั้ง Python และ Node.js
+2. สร้าง Python Virtual Environment (`.venv`) และติดตั้งชุดไลบรารีใน `backend/requirements.txt`
+3. ติดตั้ง Node Modules ในไดเรกทอรี `frontend`
+4. ตรวจสอบและดาวน์โหลด Ollama พร้อมติดตั้งโมเดล Llama 3.2 ให้โดยอัตโนมัติ
+5. คัดลอกเทมเพลตไฟล์ `.env` สำหรับตั้งค่าใช้งานคีย์
 
 ---
 
-### วิธีที่ 2: ติดตั้งเอง (ถ้าต้องการควบคุม)
+### 💻 การติดตั้งบน Windows (แบบกำหนดเอง / Manual)
+สำหรับผู้ใช้งาน Windows แนะนำให้เปิด Command Prompt หรือ PowerShell เพื่อทำตามขั้นตอนดังต่อไปนี้:
 
-```bash
-# 1. Clone
-git clone https://github.com/YOUR_USERNAME/ai-trade-dashboard.git
-cd ai-trade-dashboard
-
-# 2. Python venv + packages
-python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt
-
-# 3. Node packages
-cd frontend && npm install && cd ..
-
-# 4. Ollama (AI ฟรี — ไม่มีก็ยังใช้งานได้ แต่ไม่มี AI วิเคราะห์)
-brew install ollama
-ollama pull llama3.2
-
-# 5. สร้างไฟล์ .env
-cp backend/.env.example backend/.env
-
-# 6. สร้างโฟลเดอร์ data
-mkdir -p data
-```
+1. **สร้างและเรียกใช้งาน Python Virtual Environment**:
+   ```cmd
+   python -m venv .venv
+   call .venv\Scripts\activate
+   ```
+2. **ติดตั้งไลบรารีฝั่ง Python Backend**:
+   ```cmd
+   pip install -r backend/requirements.txt
+   ```
+3. **ติดตั้งแพ็กเกจฝั่ง Frontend**:
+   ```cmd
+   cd frontend
+   npm install
+   cd ..
+   ```
+4. **จัดเตรียมไฟล์สภาพแวดล้อม**:
+   สร้างไฟล์ `.env` ขึ้นมาใหม่ในโฟลเดอร์ `backend/` โดยคัดลอกข้อมูลต้นแบบมาจากไฟล์ `backend/.env.example`
+5. **สร้างโฟลเดอร์เก็บข้อมูล**:
+   สร้างโฟลเดอร์ชื่อ `data` ในรูทไดเรกทอรีของโปรเจกต์ เพื่อให้ระบบใช้บันทึกฐานข้อมูล SQLite:
+   ```cmd
+   mkdir data
+   ```
 
 ---
 
-## ⚙️ การตั้งค่า .env
+## ⚙️ การตั้งค่าสภาพแวดล้อม (Environment Variables)
 
-เปิดไฟล์ `backend/.env` แล้วใส่ค่าตามที่มี:
+เปิดไฟล์ `backend/.env` แล้วกำหนดค่าพารามิเตอร์ต่างๆ ตามต้องการใช้งานจริง:
 
 ```env
-# ── Anthropic Claude API (ถ้าต้องการ — ไม่บังคับ ใช้ Ollama แทนได้) ──────────
-# สมัครฟรีที่ https://console.anthropic.com/settings/keys
+# ── APP CONFIGURATION ─────────────────────────────────────────────────────────
+APP_NAME="AUREUM OS"
+PORT=8000
+HOST=0.0.0.0
+
+# ── AI API KEYS ───────────────────────────────────────────────────────────────
+# กำหนดค่าคีย์ของ Google Gemini (แนะนำสำหรับระบบ Self-Learning และแชตหลัก)
+GEMINI_API_KEY=AIzaSy...
+
+# กำหนดค่าคีย์ของ Anthropic Claude (ถ้าต้องการใช้งานการตัดสินใจขั้นสูง)
 ANTHROPIC_API_KEY=sk-ant-api03-...
 
-# ── MT5 Broker ────────────────────────────────────────────────────────────────
-# ดูจาก MetaTrader 5 → File → Login to Trade Account
-MT5_LOGIN=12345678
-MT5_PASSWORD=your_password
-MT5_SERVER=FBS-Real          # หรือ FBS-Demo, Exness-MT5Real7, ICMarkets-Demo02
+# ── META TRADER 5 (MT5) CONNECTION ───────────────────────────────────────────
+# ใช้เชื่อมต่อบัญชีเทรดผ่านแพลตฟอร์ม MT5 (ใช้งานได้บนระบบปฏิบัติการ Windows เท่านั้น)
+MT5_LOGIN=your_mt5_login_number
+MT5_PASSWORD=your_mt5_password
+MT5_SERVER=your_broker_server_name    # ตัวอย่าง: Exness-MT5Real9, Exness-Demo
 
-# ── Bybit Affiliate ───────────────────────────────────────────────────────────
-# ⚠️ Bybit ถูก ก.ล.ต. ไทยบล็อก 28 มิ.ย. 2568 — ต้องใช้ VPN
-# Account → API Management → System-generated → Read-Only → Assets (Account/Subaccount Transfer)
-BYBIT_API_KEY=xxxxx
-BYBIT_API_SECRET=xxxxx
-
-# ── Bitget Affiliate ──────────────────────────────────────────────────────────
-# ✅ ยังใช้ได้ในไทย
-# Profile → API Management → Create → Read-Only → Wallet: Transfer
-BITGET_API_KEY=xxxxx
-BITGET_API_SECRET=xxxxx
-BITGET_PASSPHRASE=your_passphrase
+# ── AFFILIATE MONITORS (Optional) ─────────────────────────────────────────────
+# กำหนดค่า API คีย์สำหรับการติดตามสถิติพันธมิตร Bybit หรือ Bitget (ถ้ารันเก็บสถิติ)
+BYBIT_API_KEY=your_bybit_api_key
+BYBIT_API_SECRET=your_bybit_api_secret
+BITGET_API_KEY=your_bitget_api_key
+BITGET_API_SECRET=your_bitget_api_secret
+BITGET_PASSPHRASE=your_bitget_passphrase
 ```
 
-> **หมายเหตุ:** ถ้าไม่มี API key ใดเลย โปรแกรมยังรันได้ด้วย mock data ทั้งหมด
+> **💡 ข้อแนะนำพิเศษ (Mock Mode)**: หากคุณไม่มีบัญชี MT5 หรือไม่มี API Key สำหรับ AI เลย ระบบจะสลับไปทำงานในโหมด **Mock Mode** ให้โดยอัตโนมัติ ซึ่งยังคงเปิดหน้า UI ทุกหน้าให้คุณได้ศึกษา ทดลองส่งคำสั่งจำลอง และทดสอบการตอบสนองได้เหมือนจริงทั้งหมดโดยไม่มีข้อผิดพลาด
 
 ---
 
-## ▶️ การรันโปรแกรม
+## ▶️ การเริ่มใช้งานโปรแกรม (Running the Application)
 
+### 🪟 สำหรับผู้ใช้งาน Windows
+เราได้สร้างไฟล์สคริปต์อำนวยความสะดวกสำหรับเปิดรันโครงการบน Windows เอาไว้ เพียงแค่ดับเบิลคลิกที่ไฟล์:
+```cmd
+start.bat
+```
+หรือรันคำสั่งด้านบนในหน้าต่าง terminal สคริปต์จะแยกหน้าต่าง Command Prompt ขึ้นมา 2 บานเพื่อรันเซิร์ฟเวอร์ Backend และ Frontend ควบคู่กันไปทันที
+
+### 🍎 สำหรับผู้ใช้งาน macOS / Linux
+รันไฟล์ shell script ผ่านเทอร์มินัล:
 ```bash
-# รันทุกอย่างพร้อมกัน (backend + frontend)
+chmod +x start.sh
 ./start.sh
 ```
 
-เปิด browser ไปที่:
-- **Frontend:** http://localhost:5173
-- **Backend API:** http://localhost:8000
-- **API Docs:** http://localhost:8000/docs
+เมื่อระบบเปิดสำเร็จ คุณสามารถเข้าใช้งานได้ที่ URL ดังต่อไปนี้:
+- **หน้าจอผู้ใช้งานหลัก (Frontend UI)**: [http://localhost:5173](http://localhost:5173)
+- **ระบบเซิร์ฟเวอร์ข้อมูล (Backend API)**: [http://localhost:8000](http://localhost:8000)
+- **เอกสารทดสอบ API (Swagger REST Docs)**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-```
-Backend  → port 8000  (FastAPI + WebSocket)
-Frontend → port 5173  (React + Vite dev server)
-```
-
-**หยุดโปรแกรม:** กด `Ctrl + C` ใน Terminal
+หากต้องการหยุดการทำงานของทุกระบบ: ให้กดปุ่ม `Ctrl + C` ในเทอร์มินัล
 
 ---
 
-## 📖 วิธีใช้งานแต่ละหน้า
+## 📖 คู่มือการใช้งานแต่ละหน้า
 
-### 📊 Dashboard (หน้าแรก)
-1. ดู **KPI สรุป** — Total PnL, Win Rate, Profit Factor ด้านบน
-2. ดู **Equity Curve** — กราฟ equity สะสมตลอดเวลา
-3. ดู **Session Clock** ด้านขวา — รู้ว่าตอนนี้ session ไหนเปิดอยู่
-   - 🟡 London เปิด 14:00–23:00 น. (เวลาไทย)
-   - 🟢 New York เปิด 19:00–04:00 น. (เวลาไทย) ← ช่วงดีที่สุดสำหรับ Gold
-4. กด **🧮 คำนวณ Lot** — ใส่ Account, Risk %, Entry, SL แล้วระบบจะคำนวณ lot ที่ถูกต้อง
-5. ดู **Crypto Watchlist** — BTC/ETH/BNB/SOL/XRP ราคาจริงพร้อม THB
-6. กด **วิเคราะห์ Strategy** ใน AI Analysis (ต้องรัน `ollama serve` ก่อน)
+### 1. หน้า Dashboard
+- **ดูภาพรวมการเทรด**: ตรวจสอบอัตราชนะ (Win Rate) และเกจ Drawdown ทางด้านขวา หาก Drawdown สูงเกิน 6% แถบสีจะเปลี่ยนเป็นสีส้ม-แดงเพื่อเตือนการบริหารพอร์ต
+- **Session Clock**: ดูสถานะเวลาตลาดปัจจุบัน หากเป็นช่วงตลาด New York (19:00 - 04:00 น. ตามเวลาไทย) จะเป็นช่วงเวลาที่การแกว่งตัวของราคาทองคำผันผวนและคุ้มค่ากับการเข้าเทรดที่สุด
+- **Risk & Lot Size Calculator**: หากจะเข้าเทรดทองคำ ให้กรอกขนาดพอร์ตเงินทุน, ระบุเปอร์เซ็นต์ความเสี่ยงที่รับได้ (เช่น 1% หรือ 2%), พิมพ์ตำแหน่งราคาเข้าซื้อ (Entry Price) และตำแหน่งหยุดขาดทุน (Stop Loss) ระบบจะคำนวณขนาดสัญญาล็อต (Lot Size) ที่ควรเปิดใช้งานให้ทันทีแบบไดนามิก
+- **AI Analysis**: เมื่อมีบันทึกการเทรดในหน้า Journal คุณสามารถคลิกปุ่ม **"Analyze Strategy"** เพื่อส่งข้อมูลดิบให้ AI (ผ่าน Ollama ในเครื่อง หรือ Gemini API) วิเคราะห์จุดเด่นจุดด้อยในการวางแผนเทรดของคุณ
 
-### 🤖 AI Agents Office
-1. **Office View** (default) — ดูตัวละคร 6 ตัวทำงาน
-2. คลิก **⊞ Grid** เพื่อดูแบบ card layout
-3. กดปุ่ม **`resume_v2`** บน XAUGOD card เพื่อเริ่มเทรด
-4. กดปุ่ม **`halt_v2`** เพื่อหยุดเทรดฉุกเฉิน
-5. ดู **System Console** ด้านล่าง — log real-time จากทุก agent
-6. พิมพ์ในช่อง **Team Chat** เพื่อสื่อสารกับ agent
-7. กดปุ่ม ▶ ใน **Lofi Beats** เพื่อเปิดเพลง (ต้องการ internet)
+### 2. หน้า AI Agents Office
+- **การเลือกมุมมอง**: สามารถสลับระหว่าง **Office View** (มุมมองสำนักงาน Pixel Art สุดพรีเมียม) หรือ **Grid View** (การ์ดแสดงสถานะเอเจนต์ทีละตัวพร้อมค่าพารามิเตอร์)
+- **ระบบสั่งการด่วน**: บนการ์ดของบอท **XAUGOD** จะมีปุ่มสั่งหยุดทำงานชั่วคราว/กรณีฉุกเฉิน (`halt_v2`) เพื่อระงับการทำงาน และปุ่มเริ่มทำงานต่อ (`resume_v2`)
+- **System Console**: ช่องทางลัดสำหรับดูความเคลื่อนไหวหลังบ้านแบบเจาะลึก (Scrollable log console) ซึ่งจะมีการอัปเดตบรรทัดใหม่จากเวิร์กโหลดของบอทอยู่ตลอดเวลา
+- **Interactive Chat**: พิมพ์คำสั่งหรือพูดคุยแนะนำกับทีมบอทได้ที่กล่อง Chat Box ด้านขวาล่าง
 
-### 🥇 XAU v2
-1. ดู KPI ทั้งหมด — Total PnL, Win Rate, PF, Safe Withdraw
-2. ดู Equity Curve + Daily PnL chart
-3. ดู **ตาราง Trade History** — Entry, Exit, PnL, R-multiple ทุกไม้
-4. กด **resume_v2** / **halt_v2** เพื่อควบคุม XAUGOD
-5. กด **→ XAUGOD** เพื่อไปดูรายละเอียด agent
+### 3. หน้า XAU v2 (การควบคุมพอร์ตเทรด)
+- หน้านี้ออกแบบขึ้นมาเพื่อติดตามพอร์ตการลงทุนทองคำที่รันสัญญาณจาก **UT-Bot Indicator** และปรับโครงสร้างด้วย **Claude AI** โดยเฉพาะ
+- แสดงตารางประวัติรายการเทรดทองคำแบบละเอียด พร้อมตัวเลขวัดผล R-Multiple (ค่าความคุ้มค่าเทียบความเสี่ยง)
+- มีสวิตช์เปิด/ปิด หรือดึงข้อมูลอัปเดตแบบเรียลไทม์จากระบบ MT5 Gateway
 
-### 📒 Trading Journal
-1. กด **+ บันทึกไม้ใหม่** — กรอก Entry, Exit, SL, TP, Session, Emotion, Notes
-2. ดู **R-Distribution chart** — histogram แสดงผลการเทรดว่ากระจุกตัวที่ R เท่าไหร่
-3. ดู **ผลแบ่งตาม Session** — รู้ว่า session ไหนทำกำไรดีที่สุด
-4. ดู **Emotion vs ผลลัพธ์** — รู้ว่า emotion ไหนที่ trade ได้ดี/แย่
-5. ใช้ **ตัวกรอง** ด้านล่าง — filter ตาม Session, Strategy, Outcome, Emotion
-6. คลิก **header column** เพื่อ sort ตาราง
-
-### 💰 Affiliate
-1. ดู **รายได้รวมวันนี้** (THB + USDT) ด้านบน
-2. ดู **Bybit card** — pending commission, account balance, cumulative
-3. ดู **Bitget card** — today commission
-4. กด **↻ รีเฟรช** เพื่อดึงข้อมูลใหม่
-5. ดู **Monthly chart** — เปรียบเทียบรายได้ Bybit vs Bitget รายวัน
+### 4. หน้า Trading Journal
+- **เพิ่มบันทึกรายการ**: เมื่อใดก็ตามที่คุณกดส่งคำสั่งเทรดทองคำด้วยตนเอง ให้มากดปุ่ม **"+ Add Trade"** เพื่อเพิ่มบันทึกรายการเทรดลงฐานข้อมูล
+- **กรอกข้อมูลมิติเชิงลึก**: คุณสามารถระบุเวลาที่เทรด, กลยุทธ์ที่ใช้ และรวมถึง **สภาวะทางอารมณ์ของคุณ (Emotion Token)** ขณะที่ส่งคำสั่งซื้อขาย
+- **การประมวลผลผลลัพธ์**: กราฟ Histogram ด้านขวาจะนำ R-Multiple มาจัดกลุ่ม เพื่อแสดงภาพให้คุณวิเคราะห์ว่า ไม้เทรดที่ได้กำไรส่วนใหญ่ทำอัตรากำไรได้เฉลี่ยกี่เท่าของระยะตัดขาดทุน และช่วยให้ระบุพฤติกรรมอารมณ์ที่ทำให้เกิดความสูญเสียเงินสูงสุดได้อีกด้วย
 
 ---
 
-## 🤖 AI Agent ทั้ง 6 ตัว
+## 🤖 เจาะลึกระบบ AI Agents ทั้ง 6 ตัว
 
-| Agent | บทบาท | Status ปกติ |
-|---|---|---|
-| 🟡 **XAUGOD** | Trading Operator V2 — ดูแลระบบเทรด XAUUSD | stopped (halt.flag) |
-| 🔵 **UT-Signal** | Signal Generator — สแกน M15 XAUUSD ด้วย UT-Bot | working |
-| 🟣 **Claude Architect** | Strategy Architect — วิเคราะห์และปรับ parameters | thinking |
-| 🔴 **Risk Guard** | Risk Manager — ตรวจสอบ exposure และ drawdown | scanning |
-| 🟠 **Affiliate Bot** | Commission Tracker — ดึงข้อมูล Bybit+Bitget | working |
-| 🟢 **Janie** | Main Coordinator — ประสานงานทุก agent | idle |
+บอทเอเจนต์ทั้ง 6 ตัวในระบบของ AUREUM OS ทำงานร่วมกันภายใต้สถาปัตยกรรมแบบกระจายงาน (Distributed Multi-Agent) โดยแต่ละตัวมีฟังก์ชันรับผิดชอบเฉพาะดังนี้:
 
-**Actions สำคัญ:**
+```mermaid
+graph TD
+    Janie[🟢 Janie - Main Coordinator] --> XAUGOD[🟡 XAUGOD - MT5 Executor]
+    Janie --> UTSignal[🔵 UT-Signal - Indicator Engine]
+    Janie --> ClaudeArch[🟣 Claude Architect - Analyst]
+    Janie --> RiskGuard[🔴 Risk Guard - Risk Controller]
+    Janie --> AffiliateBot[🟠 Affiliate Bot - Data Collector]
 
+    UTSignal --ส่งสัญญาณเทรด--> Janie
+    RiskGuard --อนุมัติความเสี่ยง--> XAUGOD
+    ClaudeArch --ปรับพารามิเตอร์--> XAUGOD
 ```
-XAUGOD:
-  start_v2    → เริ่มเทรด (ใช้เมื่อ MT5 เชื่อมต่อแล้ว)
-  halt_v2     → หยุดเทรดทันที (ฉุกเฉิน)
-  resume_v2   → กลับมาเทรดหลัง halt
-  v2_status   → ดูสถานะปัจจุบัน
 
-Claude Architect:
-  analyze_performance → วิเคราะห์ผลการเทรด
-  run_backtest        → รัน backtest
-  apply_params        → ใช้ parameters ใหม่
-```
+1. **🟡 XAUGOD (Trading Operator V2)**
+   - **หน้าที่**: ทำหน้าที่เชื่อมต่อกับ MetaTrader 5 (MT5) เพื่อคอยตรวจสอบและดำเนินการเปิด/ปิดสัญญาสั่งซื้อขายทองคำในพอร์ตจริงตามสัญญาณที่ได้รับอนุมัติ
+   - **คำสั่งควบคุม**: รองรับคำสั่ง `start_v2`, `halt_v2`, `resume_v2` และ `v2_status`
+2. **🔵 UT-Signal (Signal Generator)**
+   - **หน้าที่**: คอยตรวจสอบราคาทองคำแบบนาทีต่อนาที พร้อมวิเคราะห์สัญญาณตามอัลกอริทึม **UT-Bot Indicator** (บนไทม์เฟรม M15) เพื่อตรวจจับการกลับตัวของแนวโน้ม
+3. **🟣 Claude Architect (Strategy Architect)**
+   - **หน้าที่**: วิเคราะห์สถิติประวัติการเทรดแบบองค์รวม ประเมินประสิทธิภาพพารามิเตอร์ของระบบ และทำหน้าที่ส่งปรับปรุงค่าตั้งค่า (Parameters Tuning) ไปยังบอทเทรดตัวอื่น
+4. **🔴 Risk Guard (Risk Manager)**
+   - **หน้าที่**: คุมกฎความปลอดภัยด้านความเสี่ยง คอยแสกนหาความเสียหายสะสม (Drawdown), ค่า Margin Level, ปริมาณ Exposure รวมของพอร์ตแบบเรียลไทม์ และมีอำนาจสั่งการระงับการเทรดหากตรวจพบความเสี่ยงเกินเกณฑ์กำหนด
+5. **🟠 Affiliate Bot (Commission Tracker)**
+   - **หน้าที่**: ดึงข้อมูลและคำนวณข้อมูลสถิติของพาร์ทเนอร์หรือคอมมิชชันภายนอกจากระบบ API ของผู้ให้บริการที่เกี่ยวข้อง
+6. **🟢 Janie (Main Coordinator)**
+   - **หน้าที่**: เป็นแกนหลักประสานงานประจำออฟฟิศ รวบรวมข้อเสนอแนะและสรุปการคุยกันของเอเจนต์ ส่งข้อมูลขึ้นหน้าต่าง Team Chat และรับคำสั่งจากผู้ใช้งานเพื่อส่งต่อให้บอทตัวอื่นๆ
 
 ---
 
-## 🔌 การเชื่อมต่อ Live Data
+## 🧠 ระบบเรียนรู้ของปัญญาประดิษฐ์ (AI Self-Learning System)
 
-### ราคา XAUUSD จริง (ฟรี ไม่ต้อง key)
-ระบบดึงราคาอัตโนมัติตามลำดับ:
-1. **goldprice.org** — real-time spot gold
-2. **metals.live** — metals API
-3. **yfinance** (GC=F Gold Futures)
-4. **open.er-api.com** — XAU/USD rate
-5. Mock fallback
+ฟังก์ชันสำคัญของเวอร์ชัน 2.0 คือ **AI Self-Learning Engine** ซึ่งช่วยให้ระบบตรวจสอบตัวเองและวิเคราะห์ข้อบกพร่องหลังจบการเทรดแต่ละช่วงได้โดยอัตโนมัติ:
 
-### ราคา Crypto จริง (ฟรี ไม่ต้อง key)
-1. **Binance Public API** — BTC/ETH/BNB/SOL/XRP
-2. **CoinGecko Free API** — พร้อม THB price
-
-### AI วิเคราะห์ด้วย Ollama (ฟรี รันบนเครื่อง)
-```bash
-# ติดตั้ง Ollama
-brew install ollama
-
-# เริ่ม service
-ollama serve
-
-# ดาวน์โหลด model (ทำครั้งเดียว ~2GB)
-ollama pull llama3.2
-
-# หรือใช้ model ที่เล็กกว่า (ถ้า RAM น้อย)
-ollama pull llama3.2:1b
-```
-
-### MT5 Live Trading (ต้องการ Windows หรือ Wine บน Mac)
-```env
-MT5_LOGIN=12345678
-MT5_PASSWORD=your_password
-MT5_SERVER=FBS-Real
-# หรือ FBS-Demo สำหรับ Demo account
-```
-
-> **หมายเหตุ Mac:** MetaTrader5 Python library ไม่รองรับ macOS โดยตรง  
-> ทางแก้: ใช้ Wine, Parallels, หรือ Windows VM
-
-### Bybit Affiliate API
-```env
-BYBIT_API_KEY=xxxxx
-BYBIT_API_SECRET=xxxxx
-# Permissions: Read-Only → Assets → Account Transfer + Subaccount Transfer
-```
-> ⚠️ Bybit ถูกบล็อกในไทยตั้งแต่ 28 มิ.ย. 2568 — ต้องใช้ VPN หรือ server ต่างประเทศ
-
-### Bitget Affiliate API
-```env
-BITGET_API_KEY=xxxxx
-BITGET_API_SECRET=xxxxx
-BITGET_PASSPHRASE=xxxxx
-# Permissions: Read-Only → Wallet → Transfer
-```
+- **ฐานข้อมูล Learning Database**: มีสกีมาจัดเก็บข้อมูลการวิเคราะห์และถอดบทเรียนในรูปแบบของ **Learning Rule** แต่ละกฎจะมีค่าความเชื่อมั่นของ AI (Confidence Score 0-10) และคะแนนประสิทธิภาพการเทรด (Performance Score 0-10)
+- **การจำแนกสภาวะตลาด (Market Regime Detector)**: บอทจะวิเคราะห์สภาพตลาดแบบไดนามิกขณะเกิดเหตุการเทรดขึ้น เช่น ตลาดเทรนด์ขาขึ้นแรง (Trending Up), ตลาดไซด์เวย์ (Ranging) หรือสภาวะผันผวนผิดปกติ (Volatile/Extreme Volatility)
+- **การประมวลผล Rule-Based Execution**: เมื่อเกิดการเทรดใหม่ในระบบ บอทจะเรียนรู้ว่ากฎข้อนใดที่เคยสังเคราะห์ขึ้นมาให้ผลลัพธ์ที่ดี และจะอัปเดตอัตราชนะสะสม (Win Rate Improvement Ratio) ของกฎนั้นโดยอัตโนมัติ เพื่อปรับปรุงความแม่นยำในการเลือกจุดเข้าเทรดรอบถัดไป
 
 ---
 
-## 🔧 แก้ปัญหาเบื้องต้น
-
-### ❌ Backend ไม่ start
-```bash
-# ตรวจสอบว่า port ว่าง
-lsof -ti:8000 | xargs kill -9 2>/dev/null
-
-# รัน backend ตรงๆ เพื่อดู error
-cd /path/to/project
-.venv/bin/uvicorn backend.main:app --port 8000 --reload
-```
-
-### ❌ Frontend แสดง "Mock Mode"
-- Backend ยังไม่ได้รัน → รัน `./start.sh`
-- Port 8000 ถูกใช้งาน → ดูข้อแก้ไขด้านบน
-- Mock Mode ยังใช้งานได้ปกติ แค่ข้อมูลเป็น mock
-
-### ❌ XAUUSD ราคาไม่อัปเดต
-- ตรวจสอบ internet connection
-- ราคาจาก yfinance อาจ delay 15-20 นาที (Gold Futures)
-- Mock fallback จะทำงานอัตโนมัติถ้าทุก source ล้มเหลว
-
-### ❌ AI Analysis ไม่ทำงาน
-```bash
-# ตรวจสอบ Ollama
-ollama list          # ดู models ที่มี
-ollama serve         # เริ่ม Ollama service
-
-# ถ้ายังไม่มี model
-ollama pull llama3.2
-```
-
-### ❌ Port 5173 ถูกใช้อยู่แล้ว
-```bash
-lsof -ti:5173 | xargs kill -9 2>/dev/null
-./start.sh
-```
-
-### ❌ Python packages ไม่ครบ
-```bash
-.venv/bin/pip install -r backend/requirements.txt
-```
-
-### ❌ npm packages ไม่ครบ
-```bash
-cd frontend && npm install
-```
-
----
-
-## 📁 โครงสร้างโปรเจค
+## 📁 โครงสร้างโฟลเดอร์ของโปรเจกต์ (Project Structure)
 
 ```
 ai-trade-dashboard/
-├── backend/                    # FastAPI backend
-│   ├── main.py                 # Entry point + WebSocket
-│   ├── config.py               # Settings จาก .env
-│   ├── requirements.txt        # Python dependencies
-│   ├── .env.example            # Template สำหรับ .env
-│   ├── models/                 # Pydantic data models
-│   │   ├── trade.py
-│   │   ├── agent.py
-│   │   └── affiliate.py
-│   ├── routers/                # API endpoints
-│   │   ├── dashboard.py        # /api/dashboard/*
-│   │   ├── agents.py           # /api/agents/*
-│   │   ├── affiliate.py        # /api/affiliate
-│   │   ├── ai.py               # /api/ai/* (Ollama)
-│   │   ├── journal.py          # /api/journal/*
-│   │   └── crypto.py           # /api/crypto/*
-│   ├── services/               # Business logic
-│   │   ├── mock_data.py        # Mock data ทั้งหมด
-│   │   ├── price_feed.py       # XAUUSD real price (yfinance ฯลฯ)
-│   │   ├── crypto_feed.py      # Crypto prices (Binance/CoinGecko)
-│   │   ├── ollama_service.py   # Local AI integration
-│   │   └── journal_store.py    # SQLite journal
-│   └── ws/
-│       └── manager.py          # WebSocket ticker
+├── backend/                      # บริการฝั่ง Backend (FastAPI + SQLite)
+│   ├── main.py                   # จุดเริ่มต้นระบบ, WebSocket & ไลฟ์สแปนรูทีน
+│   ├── config.py                 # โหลดค่ากำหนดจากสภาพแวดล้อม (.env)
+│   ├── requirements.txt          # รายการแพ็กเกจ Python dependencies ทั้งหมด
+│   ├── .env.example              # ตัวอย่างไฟล์ตั้งค่าคอนฟิกูเรชัน
+│   ├── models/                   # โครงสร้างฐานข้อมูลและโมเดล Pydantic
+│   │   ├── trade.py              # โครงสร้างข้อมูลประวัติการเทรด
+│   │   ├── agent.py              # โมเดลพารามิเตอร์ของ AI Agent
+│   │   ├── learning.py           # [NEW] โมเดลระบบถอดบทเรียนการเรียนรู้ของบอท
+│   │   └── affiliate.py          # โมเดลเก็บข้อมูลพาร์ทเนอร์
+│   ├── routers/                  # ชุดจัดการเส้นทาง API Endpoints
+│   │   ├── dashboard.py          # เส้นทางข้อมูลแดชบอร์ดหลัก
+│   │   ├── agents.py             # เส้นทางข้อมูลควบคุมและการทำงานบอท
+│   │   ├── ai.py                 # เส้นทางบริการ AI (Ollama Local)
+│   │   ├── journal.py            # เส้นทางระบบ Trading Journal
+│   │   ├── learnings.py          # [NEW] เส้นทางตรวจสอบผลการถอดบทเรียนของ AI
+│   │   └── affiliate.py          # เส้นทางดึงค่าคอมมิชชันพาร์ทเนอร์
+│   └── services/                 # บริการตรรกะทางธุรกิจหลัก (Business Logic)
+│       ├── mt5_service.py        # [NEW] ระบบสื่อสารข้อมูลกับช่องทางเทรด MT5
+│       ├── gemini_service.py     # [NEW] บริการเชื่อมต่อและดึงความสามารถ Google Gemini
+│       ├── agent_manager.py      # [NEW] ลูปควบคุมเหตุการณ์สลับบทบาทของเอเจนต์
+│       ├── learning_service.py   # [NEW] สมองกลส่วนบันทึกคะแนนและพัฒนาการการเทรด
+│       ├── affiliate_service.py  # [NEW] บริการคำนวณและแปลงสถิติค่าคอมมิชชัน
+│       ├── price_feed.py         # บริการรวบรวมราคา Spot Gold และแลกเปลี่ยนเรียลไทม์
+│       ├── ollama_service.py     # บริการเชื่อมต่อบอทโลคอลออฟไลน์ Llama
+│       └── journal_store.py      # บริการเข้าถึงและเขียนข้อมูลลงฐานข้อมูล SQLite
 │
-├── frontend/                   # React frontend
+├── frontend/                     # โครงการฝั่งอินเตอร์เฟซผู้ใช้ (React + Vite)
 │   ├── src/
-│   │   ├── App.jsx             # Router + layout
-│   │   ├── pages/              # หน้าหลัก 5 หน้า
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── AIAgents.jsx
-│   │   │   ├── XAUAccount.jsx
-│   │   │   ├── Journal.jsx
-│   │   │   └── Affiliate.jsx
-│   │   ├── components/
-│   │   │   ├── layout/         # Navbar
-│   │   │   ├── office/         # Pixel art office + agents
-│   │   │   │   ├── PixelOffice.jsx
-│   │   │   │   ├── CharacterSprites.jsx  # 6 pixel art characters
-│   │   │   │   ├── TeamChat.jsx
-│   │   │   │   └── LofiPlayer.jsx
-│   │   │   ├── trading/        # Trading widgets
-│   │   │   │   ├── KPICards.jsx
-│   │   │   │   ├── EquityCurve.jsx
-│   │   │   │   ├── DailyPnL.jsx
-│   │   │   │   ├── SessionClock.jsx
-│   │   │   │   ├── RiskCalculator.jsx
-│   │   │   │   ├── DrawdownMeter.jsx
-│   │   │   │   ├── CryptoWatchlist.jsx
-│   │   │   │   └── AIAnalysis.jsx
-│   │   │   ├── agents/         # Agent cards + console
-│   │   │   ├── affiliate/      # Affiliate tracker
-│   │   │   └── common/         # Shared UI components
-│   │   ├── hooks/              # Custom React hooks
-│   │   │   ├── useWebSocket.js
-│   │   │   └── useApi.js
-│   │   └── data/
-│   │       └── mockData.js     # Static fallback data
+│   │   ├── App.jsx               # ชุดกำหนด Drawer Sidebar, เส้นทางเพจหลัก และ UI
+│   │   ├── index.css             # การตั้งค่าสไตล์การออกแบบของธีมและฟอนต์หลัก
+│   │   ├── tailwind.config.js    # กำหนดคอมมิคสไตล์และคัลเลอร์พาเลท
+│   │   ├── pages/                # หน้าหลักของเทอร์มินัล 4 หน้าหลัก
+│   │   │   ├── Dashboard.jsx     # แดชบอร์ดสรุปสถิติ
+│   │   │   ├── AIAgents.jsx      # หน้าสำนักงาน Pixel Art ของเอเจนต์
+│   │   │   ├── XAUAccount.jsx    # หน้าแสดงตารางออเดอร์และการเทรดทองคำ V2
+│   │   │   └── Journal.jsx       # หน้าสมุดบันทึกและวิเคราะห์สภาวะอารมณ์
+│   │   └── components/
+│   │       ├── layout/           # แถบนำทาง Navbar แบบมี Hamburger Menu
+│   │       ├── office/           # คอมโพเนนต์ออฟฟิศจำลองของบอท
+│   │       │   ├── PixelOffice.jsx
+│   │       │   ├── CharacterSprites.jsx # พิกเซลอาร์ตเอเจนต์และพิกเซลอนิเมชัน
+│   │       │   ├── TeamChat.jsx
+│   │       │   └── LofiPlayer.jsx
+│   │       ├── trading/          # วิดเจ็ตประกอบการวิเคราะห์การลงทุน
+│   │       │   ├── KPICards.jsx
+│   │       │   ├── EquityCurve.jsx
+│   │       │   ├── DailyPnL.jsx
+│   │       │   ├── SessionClock.jsx
+│   │       │   ├── RiskCalculator.jsx
+│   │       │   ├── DrawdownMeter.jsx
+│   │       │   └── AIAnalysis.jsx
+│   │       ├── agents/           # ส่วนควบคุมการ์ดบอทและหน้าคอนโซลสกรอลล์ log
+│   │       └── common/           # คอมโพเนนต์ UI พื้นฐาน (PixelCard, Button)
 │   └── package.json
 │
-├── data/                       # (gitignored) SQLite journal
-├── setup.sh                    # One-command setup script
-├── start.sh                    # Start backend + frontend
-└── README.md
+├── data/                         # ไดเรกทอรีเก็บข้อมูล SQLite DB ของผู้ใช้ (Local-only)
+├── setup.sh                      # สคริปต์สแกนและติดตั้งอัตโนมัติ (macOS/Linux)
+├── start.sh                      # สคริปต์เปิดรันแบบคลิกเดียวจบ (macOS/Linux)
+├── start.bat                     # [NEW] สคริปต์เปิดรันแบบคลิกเดียวจบสำหรับเครื่อง Windows
+└── README.md                     # คู่มือภาษาไทยและภาพรวมโครงการฉบับปัจจุบัน
 ```
 
 ---
 
-## 🌐 API Endpoints
+## 🌐 รายการ API Endpoints ที่สำคัญ
 
-| Method | Endpoint | คำอธิบาย |
-|---|---|---|
-| GET | `/api/dashboard/kpi` | KPI สรุป |
-| GET | `/api/dashboard/equity` | Equity curve data |
-| GET | `/api/dashboard/daily-pnl` | Daily PnL data |
-| GET | `/api/dashboard/trades` | Trade history |
-| GET | `/api/agents` | รายการ agent ทั้งหมด |
-| GET | `/api/agents/logs` | Console logs |
-| POST | `/api/agents/{id}/action/{action}` | ควบคุม agent |
-| GET | `/api/affiliate` | Affiliate snapshot |
-| GET | `/api/crypto/prices` | Crypto prices จริง |
-| GET | `/api/crypto/market-status` | Gold/Crypto open/closed |
-| GET | `/api/ai/status` | Ollama status |
-| POST | `/api/ai/analyze` | AI strategy analysis |
-| GET | `/api/journal` | Journal entries |
-| POST | `/api/journal` | เพิ่ม trade ใหม่ |
-| GET | `/api/journal/stats` | Journal statistics |
-| WS | `/ws` | Real-time price ticker |
-
----
-
-## 🤝 License
-
-MIT License — ใช้งาน แก้ไข แจกจ่ายได้ฟรี
+| หมวดหมู่ | วิธีการ (Method) | ที่อยู่ปลายทาง (Endpoint) | ประโยชน์ใช้สอย |
+| :--- | :--- | :--- | :--- |
+| **Dashboard** | `GET` | `/api/dashboard/kpi` | ดึงข้อมูลภาพรวมการเทรด |
+| | `GET` | `/api/dashboard/equity` | รายการทุนสะสมสร้างกราฟเส้น |
+| | `GET` | `/api/dashboard/daily-pnl` | ดึงข้อมูลผลการเทรดรายวัน |
+| | `GET` | `/api/dashboard/trades` | ประวัติข้อมูลไม้ออเดอร์ปัจจุบัน |
+| **Agents** | `GET` | `/api/agents` | รายชื่อเอเจนต์พร้อมสถานะและพารามิเตอร์ |
+| | `GET` | `/api/agents/logs` | ดึงแถวข้อมูล System Console Logs ย้อนหลัง |
+| | `POST` | `/api/agents/{id}/action/{action}` | ควบคุมบอท (เช่น halt_v2, resume_v2) |
+| **AI Learnings** | `GET` | `/api/ai/learnings` | แสดงกฎเกณฑ์ที่ AI ถอดบทเรียนขึ้นมาทั้งหมด |
+| | `GET` | `/api/ai/learnings/stats` | สรุปภาพรวมและสถิติประสิทธิภาพการเรียนรู้ |
+| | `GET` | `/api/ai/learnings/regime` | ดูสภาวะตลาดปัจจุบัน (Trend, Volatility, ATR) |
+| | `DELETE`| `/api/ai/learnings/{index}` | ลบกฎการเรียนรู้ที่ไม่ต้องการตามลำดับดัชนี |
+| **AI Processing**| `GET` | `/api/ai/status` | ตรวจสอบสถานะการเชื่อมต่อบอทภายใน Ollama |
+| | `POST` | `/api/ai/analyze` | สั่ง AI เริ่มทำการวิเคราะห์กลยุทธ์การลงทุน |
+| **Journal** | `GET` | `/api/journal` | ดึงรายการข้อมูลประวัติการบันทึกเทรด |
+| | `POST` | `/api/journal` | สร้างบันทึกรายการเทรดไม้ใหม่ |
+| | `GET` | `/api/journal/stats` | ประมวลผลข้อมูลสรุป Session และสภาวะอารมณ์ |
+| **WebSocket** | `WS` | `/ws` | เว็บบล็อกเกอร์ข้อมูลสำหรับอัปเดตราคา Spot Gold |
 
 ---
 
-*Built with ❤️ by JANIE AI Trade — UT-Bot × Claude (magic 27182)*
+## 🔧 การแก้ไขปัญหาเบื้องต้น (Troubleshooting)
+
+### 1. ❌ เซิร์ฟเวอร์ Backend (FastAPI) สตาร์ทไม่ขึ้นเนื่องจาก Port ถูกใช้งานอยู่
+หากขึ้นข้อผิดพลาดในทำนองว่า `Address already in use` หรือพอร์ต `8000` ชน ให้ตรวจสอบและปิดเซอร์วิสเดิมก่อน:
+- **บน macOS**:
+  ```bash
+  lsof -ti:8000 | xargs kill -9 2>/dev/null
+  ```
+- **บน Windows (ผ่าน Command Prompt)**:
+  ```cmd
+  netstat -ano | findstr 8000
+  taskkill /F /PID <เลข PID ที่ค้นพบด้านหลังสุด>
+  ```
+
+### 2. ❌ หน้าจอขึ้นคำเตือน "Mock Mode" ในฝั่งอินเตอร์เฟซ
+- หมายความว่าฝั่ง Frontend ของคุณทำงานอยู่ แต่ไม่สามารถติดต่อกับ Backend ที่พอร์ต 8000 ได้
+- ให้ตรวจสอบว่าได้เปิดรันบริการ Backend สำเร็จแล้วหรือยัง (เช็คข้อผิดพลาดในบานหน้าต่าง Command Prompt ของ Backend)
+- หากเกิดจากระบบตรวจไม่พบ API Key ภายนอกหรือระบบ MT5 ระบบจะรันในโหมดนี้ให้เองโดยอัตโนมัติเพื่อให้โปรเจกต์ยังใช้งานต่อได้โดยไม่มีผลข้างเคียง
+
+### 3. ❌ ราคาทองคำไม่อัปเดตหรือไม่กระพริบ
+- ราคาทองคำ Spot Gold จะปิดในช่วงวันหยุดสุดสัปดาห์ (เสาร์-อาทิตย์) ในช่วงวันหยุดดังกล่าวราคาจึงจะหยุดเคลื่อนไหว
+- หากในวันเปิดทำการราคาไม่ทำงาน ให้ลองตรวจสอบการเชื่อมต่ออินเทอร์เน็ต เนื่องจากระบบดึงข้อมูลจาก Yahoo Finance และ Metals.live
+- หากการดาวน์โหลดล้มเหลว ระบบจะสลับไปดึงค่าราคาในโหมดจำลอง (Mock Fallback) มาประมวลผลแทนโดยไม่ขัดจังหวะการทำงาน
+
+### 4. ❌ หน้าจอ AI Analysis หมุนค้างและขึ้นข้อผิดพลาดการเชื่อมต่อ
+- หากคุณไม่ได้ป้อน `GEMINI_API_KEY` ในไฟล์ `.env` ระบบจะพยายามส่งงานไปรันบน Ollama ภายในเครื่อง
+- ให้ตรวจสอบว่าคุณได้ติดตั้ง Ollama สำเร็จและรันแอปพลิเคชัน Ollama อยู่ในขณะนั้นหรือไม่
+- เปิดใช้งานโมเดลผ่าน Terminal:
+  ```bash
+  ollama serve
+  ollama pull llama3.2
+  ```
+
+---
+*AUREUM OS — พัฒนาและออกแบบเพื่อยกระดับความสามารถในการวิเคราะห์เทรดดิ้งด้วยพลังปัญญาประดิษฐ์ออฟไลน์และออนไลน์ระดับพรีเมียม 🪙*
